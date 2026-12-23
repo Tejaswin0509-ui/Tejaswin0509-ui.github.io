@@ -43,7 +43,6 @@
       background-attachment: fixed;
     }
 
-    /* ---- Background texture layers ---- */
     body::before {
       content: "";
       position: fixed;
@@ -68,7 +67,6 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
     }
 
-    /* ---- Cursor glow ---- */
     #glow {
       position: fixed;
       top: 0; left: 0;
@@ -83,7 +81,6 @@
       will-change: transform;
     }
 
-    /* ---- Nav ---- */
     .nav {
       position: fixed;
       top: 16px;
@@ -165,7 +162,6 @@
       box-shadow: 0 14px 30px -12px rgba(99, 102, 241, 0.9);
     }
 
-    /* ---- Hero ---- */
     .hero {
       position: relative;
       z-index: 1;
@@ -270,7 +266,6 @@
       box-shadow: 0 14px 30px -18px rgba(14, 165, 233, 0.9);
     }
 
-    /* ---- HUD spec card ---- */
     .hud {
       position: relative;
       border-radius: var(--radius);
@@ -344,7 +339,6 @@
     }
     @keyframes blink { 50% { opacity: 0; } }
 
-    /* ---- Ticker ---- */
     .ticker {
       position: relative;
       z-index: 1;
@@ -387,7 +381,6 @@
       opacity: 0.9;
     }
 
-    /* ---- Sections ---- */
     section {
       position: relative;
       z-index: 1;
@@ -424,7 +417,6 @@
       margin-left: 0.35rem;
     }
 
-    /* ---- Cards ---- */
     .card {
       position: relative;
       border-radius: var(--radius);
@@ -441,7 +433,6 @@
       box-shadow: 0 30px 60px -34px rgba(14, 165, 233, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
-    /* ---- Featured project ---- */
     .project { padding: 2rem; }
     .project-grid {
       display: grid;
@@ -510,7 +501,6 @@
     }
     .src-link:hover { color: var(--indigo); border-color: var(--indigo); }
 
-    /* ---- Terminal mock ---- */
     .terminal {
       position: relative;
       overflow: hidden;
@@ -593,7 +583,6 @@
       50%      { transform: scaleY(1); }
     }
 
-    /* ---- Credentials grid ---- */
     .certs {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -637,7 +626,6 @@
       color: var(--ink-2);
     }
 
-    /* ---- Skills ---- */
     .skills {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -655,7 +643,6 @@
     }
     .skill .tags { margin-bottom: 0; }
 
-    /* ---- Footer ---- */
     footer {
       position: relative;
       z-index: 1;
@@ -685,7 +672,6 @@
     }
     .footer-links a:hover { color: var(--sky); }
 
-    /* ---- Reveal ---- */
     .reveal {
       opacity: 0;
       transform: translateY(24px);
@@ -695,7 +681,6 @@
       transform: translateY(0);
     }
 
-    /* ---- Responsive ---- */
     @media (max-width: 900px) {
       .hero {
         grid-template-columns: 1fr;
@@ -742,7 +727,7 @@
         <a href="#credentials">Credentials</a>
         <a href="#skills">Skills</a>
       </div>
-      <a href="mailto:your-email@example.com" class="nav-cta">Let's talk →</a>
+      <a href="mailto:tejaswin0509@gmail.com" class="nav-cta">Let's talk →</a>
     </div>
   </nav>
 
@@ -767,7 +752,7 @@
           <a href="#projects" class="btn btn-primary">View Featured Project →</a>
           <a href="https://github.com/Tejaswin0509-ui" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
           <a href="https://www.linkedin.com/in/tejaswin-s-s-997547376/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
-          <a href="mailto:tejaswin0509@gmail.com" class="btn btn-ghost">Email</a>
+          <a href="mailto:tejaswin0509@gmail.com" class="btn btn-ghost" id="emailBtn">Email</a>
         </div>
       </div>
 
@@ -946,7 +931,7 @@
     <span class="mono">hand-built · no frameworks</span>
     <div class="footer-links">
       <a href="https://github.com/Tejaswin0509-ui" target="_blank" rel="noopener">GitHub</a>
-      <a href="www.linkedin.com/in/tejaswin-s-s-997547376" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/tejaswin-s-s-997547376/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="mailto:tejaswin0509@gmail.com">Email</a>
     </div>
   </footer>
@@ -972,7 +957,7 @@
       revealEls.forEach((el) => el.classList.add('in'));
     }
 
-    /* ---- Cursor glow (pointer devices only) ---- */
+    /* ---- Cursor glow ---- */
     const glow = document.getElementById('glow');
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -996,6 +981,25 @@
       })();
     } else if (glow) {
       glow.style.display = 'none';
+    }
+
+    /* ---- Email copy fallback ---- */
+    const emailBtn = document.getElementById('emailBtn');
+    const EMAIL = 'tejaswin0509@gmail.com';
+
+    if (emailBtn) {
+      emailBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(EMAIL);
+          const original = emailBtn.textContent;
+          emailBtn.textContent = 'Copied ✓';
+          setTimeout(() => {
+            emailBtn.textContent = original;
+          }, 1800);
+        } catch {
+          /* clipboard blocked — mailto still fires */
+        }
+      });
     }
   </script>
 
